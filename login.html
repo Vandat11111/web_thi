@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Đăng nhập phòng thi</title>
+</head>
+
+<body>
+
+    <h1>ĐĂNG NHẬP PHÒNG THI</h1>
+
+    <p>Họ và tên:</p>
+    <input type="text" id="ten">
+
+    <p>Số báo danh:</p>
+    <input type="text" id="sbd">
+
+    <br><br>
+
+    <button onclick="vaoThi()">Vào phòng thi</button>
+
+    <script>
+        function vaoThi() {
+            let ten = document.getElementById("ten").value;
+            let sbd = document.getElementById("sbd").value;
+
+            if (ten === "" || sbd === "") {
+                alert("Vui lòng nhập đầy đủ thông tin!");
+                return;
+            }
+
+            // Lưu thông tin để trang thi đọc lại
+            localStorage.setItem("ten", ten);
+            localStorage.setItem("sbd", sbd);
+
+            // Chuyển sang trang thi
+            window.location.href = "thi.html";
+        }
+    </script>
+
+</body>
+
+</html>

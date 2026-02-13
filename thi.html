@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Phòng thi</title>
+</head>
+
+<body>
+
+    <h2 id="chaoThiSinh"></h2>
+    <h2 id="dongHo">Thời gian còn lại: 10:00</h2>
+
+
+    <hr>
+
+    <p><b>Câu 1:</b> HTML là viết tắt của?</p>
+    <input type="radio" name="cau1" value="A"> A. Hyper Text Markup Language<br>
+    <input type="radio" name="cau1" value="B"> B. High Text Machine Language<br>
+    <input type="radio" name="cau1" value="C"> C. Hyperlinks and Text Markup Language<br>
+    <input type="radio" name="cau1" value="D"> D. Home Tool Markup Language<br>
+
+    <hr>
+
+    <p><b>Câu 2:</b> CSS dùng để làm gì?</p>
+    <input type="radio" name="cau2" value="A"> A. Tạo nội dung<br>
+    <input type="radio" name="cau2" value="B"> B. Tạo cơ sở dữ liệu<br>
+    <input type="radio" name="cau2" value="C"> C. Trang trí giao diện<br>
+    <input type="radio" name="cau2" value="D"> D. Lập trình server<br>
+
+    <hr>
+
+    <p><b>Câu 3:</b> JavaScript chạy ở đâu?</p>
+    <input type="radio" name="cau3" value="A"> A. Server<br>
+    <input type="radio" name="cau3" value="B"> B. Trình duyệt<br>
+    <input type="radio" name="cau3" value="C"> C. Database<br>
+    <input type="radio" name="cau3" value="D"> D. BIOS<br>
+
+
+    <br><br>
+
+    <button onclick="nopBai()">Nộp bài</button>
+    <button onclick="thoat()">Thoát</button>
+
+    <h2 id="ketqua"></h2>
+
+    <script>
+        // Lấy thông tin từ trang đăng nhập
+        let ten = localStorage.getItem("ten");
+        let sbd = localStorage.getItem("sbd");
+        let daNop = false;
+        let timer;
+
+        // Nếu vào thẳng không qua login
+        if (!ten || !sbd) {
+            alert("Bạn chưa đăng nhập!");
+            window.location.href = "login.html";
+        }
+
+        document.getElementById("chaoThiSinh").innerHTML =
+            "Xin chào: " + ten + " (SBD: " + sbd + ")";
+
+        // ===== ĐẾM GIỜ =====
+        let thoiGian = 10 * 60; // 10 phút = 600 giây
+        timer = setInterval(function () {
+            let phut = Math.floor(thoiGian / 60);
+            let giay = thoiGian % 60;
+
+            if (giay < 10) giay = "0" + giay;
+            if (phut < 10) phut = "0" + phut;
+
+            document.getElementById("dongHo").innerHTML =
+                "Thời gian còn lại: " + phut + ":" + giay;
+
+            thoiGian--;
+        }, 1000);
+        let dapAnDung = {
+            cau1: "A",
+            cau2: "C",
+            cau3: "B"
+        };
+
+
+        function nopBai() {
+            if (daNop) return;
+            daNop = true;
+            clearInterval(timer);
+
+            let diem = 0;
+
+            for (let cau in dapAnDung) {
+                let luaChon = document.querySelector(
+                    'input[name="' + cau + '"]:checked'
+                );
+
+                if (luaChon && luaChon.value === dapAnDung[cau]) {
+                    diem++;
+                }
+            }
+            document.getElementById("ketqua").innerHTML =
+                "ĐÃ NỘP BÀI – Tổng điểm: " + diem;
+
+            let tatCaRadio = document.querySelectorAll('input[type="radio"]');
+            tatCaRadio.forEach(r => r.disabled = true);
+        }
+
+
+        function thoat() {
+            let xacNhan = confirm("Bạn có chắc chắn muốn thoát không?");
+            if (xacNhan) {
+                localStorage.removeItem("ten");
+                window.location.href = "login.html";
+            }
+        }
+    </script>
+
+
+</body>
+
+</html>
